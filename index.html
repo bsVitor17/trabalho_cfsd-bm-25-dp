@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINESP | CBM - Sistema de Ocorrências</title>
+    <style>
+        /* Estilos Globais - Identidade SINESP/Bombeiros */
+        :root {
+            --vermelho-bombeiro: #b91c1c;
+            --vermelho-escuro: #7f1d1d;
+            --fundo-principal: #111827;
+            --fundo-secundario: #1f2937;
+            --texto-claro: #f3f4f6;
+            --texto-mutado: #9ca3af;
+            --amarelo-alerta: #facc15;
+            --verde-sucesso: #10b981;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--fundo-principal);
+            color: var(--texto-claro);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Barra Lateral (Sidebar) */
+        .sidebar {
+            width: 260px;
+            background-color: #000000;
+            color: var(--texto-claro);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--vermelho-bombeiro);
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: linear-gradient(180deg, var(--vermelho-escuro) 0%, #000000 100%);
+        }
+
+        .sidebar-header h2 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: 2px;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .menu-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: var(--texto-mutado);
+        }
+
+        .menu-item:hover, .menu-item.ativo {
+            background-color: var(--fundo-secundario);
+            color: white;
+            border-left: 4px solid var(--vermelho-bombeiro);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cabeçalho Superior */
+        header {
+            background-color: var(--fundo-secundario);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #374151;
+            z-index: 5;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .badge-cargo {
+            background: var(--vermelho-bombeiro);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Área de Trabalho */
+        .dashboard {
+            padding: 30px;
+            flex: 1;
+            overflow-y: auto;
+            
+            /* --- CÓDIGO DA FOTO DE FUNDO AQUI --- */
+            /* O linear-gradient escurece a foto para não atrapalhar a leitura */
+            background-image: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), url(imagem-tadeu.jpeg);
+            background-size: cover; /* Faz a foto preencher toda a tela */
+            background-position: center; /* Centraliza a foto */
+            background-repeat: no-repeat; /* Evita que a foto se repita como um mosaico */
+        }
+
+        .card {
+            background: var(--fundo-secundario);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5);
+            border-top: 4px solid var(--vermelho-bombeiro);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: white;
+            border-bottom: 2px solid var(--fundo-principal);
+            padding-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Área do Terminal de Comando */
+        .console-container {
+            margin-top: 25px;
+            border-radius: 6px;
+            background-color: #09090b; /* Preto profundo */
+            overflow: hidden;
+            border: 1px solid #374151;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .console-header {
+            background-color: #1f2937;
+            color: var(--texto-mutado);
+            padding: 10px 15px;
+            font-size: 14px;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #374151;
+        }
+
+        .console-body {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .prompt {
+            color: var(--amarelo-alerta);
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            color: var(--verde-sucesso);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            width: 100%;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #4b5563;
+        }
+
+        .btn-executar {
+            margin-top: 20px;
+            background-color: var(--vermelho-bombeiro);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            float: right;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-executar:hover {
+            background-color: var(--vermelho-escuro);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+        }
+
+        #status-bar {
+            margin-top: 25px;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--texto-mutado);
+            clear: both;
+            min-height: 20px;
+        }
+
+        /* =========================================
+           TELA DE BLOQUEIO GOVERNAMENTAL (O CRIME)
+           ========================================= */
+        #lockdown-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(153, 27, 27, 0.95); /* Fundo vermelho translúcido */
+            color: white;
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .lockdown-container {
+            background-color: #000;
+            border: 2px solid var(--amarelo-alerta);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 0 100px rgba(0,0,0,0.8);
+        }
+
+        .lockdown-title {
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--amarelo-alerta);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .lockdown-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-top: 20px;
+            color: #e5e7eb;
+        }
+
+        .destaque-vermelho {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        @keyframes piscar-giroflex {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px var(--amarelo-alerta); }
+            50% { opacity: 0.7; text-shadow: none; }
+        }
+        .piscar {
+            animation: piscar-giroflex 0.8s infinite;
+        }
+
+        /* Estilo da foto no rodapé */
+        .imagem-rodape {
+            margin-top: 30px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .imagem-rodape img {
+            max-width: 100%; /* Garante que a foto não passe do tamanho da tela */
+            height: auto;
+            max-height: 400px; /* Limita a altura para não empurrar muito o layout */
+            object-fit: contain; /* Corta a foto perfeitamente se precisar */
+            border-radius: 8px; /* Cantos arredondados combinando com o sistema */
+            opacity: 0.7; /* Deixa a foto um pouco transparente para não roubar a atenção */
+            border: 2px solid #374151; /* Borda combinando com o terminal */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: opacity 0.3s;
+        }
+
+        .imagem-rodape img:hover {
+            opacity: 1; /* A foto fica com cor total se passar o mouse por cima */
+        }
+
+        /* Estilo do botão de avançar (Escondido por padrão) */
+        #btn-proxima-pagina {
+            display: none; /* Mantém o botão invisível no início */
+            margin-top: 30px;
+            background-color: transparent;
+            color: var(--amarelo-alerta);
+            border: 2px solid var(--amarelo-alerta);
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Courier New', Courier, monospace;
+            transition: 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+
+        #btn-proxima-pagina:hover {
+            background-color: var(--amarelo-alerta);
+            color: #000;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>SINESP</h2>
+            <div style="font-size: 13px; margin-top: 8px; color: #fca5a5; font-weight: bold; text-transform: uppercase;">
+                Corpo de Bombeiros Militar da Eslovênia
+            </div>
+        </div>
+        <div class="menu-item">🏠 Painel de Operações</div>
+        <div class="menu-item">🚒 Despacho de Viaturas (ABT/UR)</div>
+        <div class="menu-item">🔥 Mapa de Ocorrências</div>
+        <div class="menu-item">📄 Laudos de Vistoria (AVCB)</div>
+        <div class="menu-item ativo">⚙️ Terminal de Modificação (Admin)</div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+        <header>
+            <div style="font-size: 20px; font-weight: 800; color: #e5e7eb; letter-spacing: 1px;">
+                MÓDULO DE INTEGRIDADE DE DADOS - COBOM
+            </div>
+            <div class="user-profile">
+                <span class="badge-cargo">Oficial Logado</span>
+                <span>Capimajor Tadeus (Matrícula: 024)</span>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Acesso Direto ao Banco de Ocorrências (SINESP-CAD)</h3>
+                <p style="color: var(--texto-mutado); line-height: 1.5;">
+                    ATENÇÃO: Este terminal permite a modificação de laudos, despachos e status de ocorrências devidamente justificados. 
+                    Todas as transações estão sob vigilância do Sistema de Auditoria Interna de Segurança Pública.
+                </p>
+
+                <div class="console-container">
+                    <div class="console-header">
+                        <span>Terminal_SINESP_v9.1</span>
+                        <span style="color: var(--vermelho-bombeiro);">Host: sinesp-db-prod.seguranca.gov.br</span>
+                    </div>
+                    <div class="console-body">
+                        <span class="prompt">COMANDO></span>
+                        <input type="text" id="comando" placeholder="Digite aqui..." autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+
+                <button class="btn-executar" id="btn-executar">Executar Modificação</button>
+                <div id="status-bar">Status: Terminal aguardando instruções de query...</div>
+            </div>
+            <div class="imagem-rodape">
+                <img src="imagem-tadeu.jpeg" alt="Viatura Corpo de Bombeiros">
+            </div>
+        </div>
+    </main>
+
+    <!-- TELA DE BLOQUEIO (Plot Twist do Crime) -->
+    <div id="lockdown-overlay">
+        <div class="lockdown-container">
+            <div class="lockdown-title piscar">
+                🚨 ALERTA DE ALTERAÇÃO INDEVIDA 🚨
+            </div>
+            <div class="lockdown-text" id="lockdown-log">
+                <!-- O texto aparecerá aqui via JavaScript -->
+            </div>
+            <!-- === COLE O BOTÃO AQUI === -->
+            <button id="btn-proxima-pagina" onclick="window.location.href='explicacao-cards.html'">
+                Análise Jurídica ➔
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const inputComando = document.getElementById('comando');
+        const btnExecutar = document.getElementById('btn-executar');
+        const statusBar = document.getElementById('status-bar');
+        const overlay = document.getElementById('lockdown-overlay');
+        const lockdownLog = document.getElementById('lockdown-log');
+
+        inputComando.focus();
+
+        const pausar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        async function acionarAuditoria() {
+            const comando = inputComando.value;
+            if (!comando.trim()) return;
+
+            inputComando.disabled = true;
+            btnExecutar.disabled = true;
+            btnExecutar.style.opacity = '0.5';
+
+            statusBar.innerHTML = "> Conectando ao cluster do SINESP-CAD...";
+            await pausar(1000);
+            statusBar.innerHTML = "> Verificando credenciais do Oficial de Operações...";
+            await pausar(1200);
+            statusBar.innerHTML = "> Interceptando pacote de dados...";
+            await pausar(1500);
+
+            // TELA MUDA AQUI
+            overlay.style.display = 'flex';
+            // === CRONÔMETRO DE 15 SEGUNDOS PARA O BOTÃO ===
+            setTimeout(() => {
+                document.getElementById('btn-proxima-pagina').style.display = 'block';
+            }, 15000); // 15000 ms = 15 segundos
+            // ===============================================
+
+            const relatorio = [
+                "<b>SISTEMA NACIONAL DE AUDITORIA DE SEGURANÇA PÚBLICA</b>",
+                "----------------------------------------------------------",
+                "<br>",
+                `<b>Modificação Interceptada:</b> <span style="color: #10b981;">${comando}</span>`,
+                "<b>IP Origem:</b> 10.45.2.19 (Rede Interna - QCG)",
+                "<b>Usuário Validado:</b> Capimajor Tadeus (Matrícula: 024)",
+                "<br>",
+                "<span style='color: var(--amarelo-alerta); font-weight: bold;'>[ ANÁLISE DE CONDUTA INSTITUCIONAL ]</span>",
+                "Detectada tentativa de <span class='destaque-vermelho'>modificação não autorizada</span> em banco de dados oficial.",
+                "O usuário possui acesso legítimo ao sistema SINESP, porém",
+                "executou alteração de dados estruturais sem o devido rito ou",
+                "delegação do chefe imediato.",
+                "<br>",
+                "<span style='color: var(--amarelo-alerta); font-weight: bold;'>[ SUBSUNÇÃO AO CÓDIGO PENAL ]</span>",
+                "<b>Artigo 313-B:</b> Modificação ou alteração não autorizada de sistema de informações.",
+                "<b>Conduta: Tentativa de alteração de status 'REPROVADO' para 'APROVADO' em projeto de combate a incêncio não validado",
+                "<b>Materialidade:</b> Confirmada via registro de ações no servidor.",
+                "<b>Pena Prevista:</b> Detenção, de 3 (três) meses a 2 (dois) anos, e multa.",
+                "<br>",
+                "----------------------------------------------------------",
+                "<span class='destaque-vermelho'>SESSÃO BLOQUEADA. O SUPERIOR HIERÁRQUICO FOI NOTIFICADO.</span>"
+            ];
+
+            for (let linha of relatorio) {
+                lockdownLog.innerHTML += linha + "<br>";
+                lockdownLog.scrollTop = lockdownLog.scrollHeight;
+                await pausar(300); 
+            }
+        }
+
+        inputComando.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') acionarAuditoria();
+        });
+        
+        btnExecutar.addEventListener('click', acionarAuditoria);
+    </script>
+</body>
+</html>

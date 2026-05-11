@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIM</title>
+    <style>
+        /* Estilos Globais mantendo a identidade visual */
+        body {
+            background-color: #0f172a; /* Fundo escuro */
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            text-align: center;
+            overflow: hidden; /* Evita barras de rolagem desnecessárias */
+        }
+
+        /* Estilo da palavra FIM! */
+        .texto-fim {
+            font-size: 150px; /* Tamanho bem grande */
+            font-weight: 900;
+            color: #facc15; /* Amarelo Ouro */
+            margin: 0 0 20px 0;
+            letter-spacing: 8px;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(250, 204, 21, 0.2);
+            text-transform: uppercase;
+        }
+
+        /* Estilo da caixa que vai segurar a foto */
+        .espaco-foto {
+            width: 100%;
+            max-width: 800px; /* Espaço bem largo para a foto */
+            height: 700px;    /* Altura proporcional */
+            background-color: #1e293b;
+            border: 4px solid #b91c1c; /* Borda vermelha CBM */
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        /* Instrução que aparece se a foto não carregar */
+        .instrucao {
+            position: absolute;
+            color: #94a3b8;
+            font-size: 20px;
+            z-index: 1;
+            font-weight: bold;
+        }
+
+        /* Estilo aplicado diretamente na imagem */
+        .espaco-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Faz a foto preencher todo o espaço sem distorcer */
+            z-index: 2; /* Garante que a foto fique por cima do texto de instrução */
+            transition: transform 0.5s ease;
+        }
+
+        /* Pequeno efeito de zoom na foto ao passar o mouse */
+        .espaco-foto img:hover {
+            transform: scale(1.02);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="texto-fim">FIM!</h1>
+
+    <div class="espaco-foto">
+        <span class="instrucao">A sua foto vai preencher este espaço. Substitua o link no código!</span>
+        
+        <img src="tadeu-imagem-fim.jpeg" alt="Foto de Encerramento">
+        </div>
+
+</body>
+</html>

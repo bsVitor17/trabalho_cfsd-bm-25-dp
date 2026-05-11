@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise do Crime - Art. 313-B</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Estilos Globais da Página Única */
+        body {
+            background-color: #0f172a; /* Fundo escuro padrão de sistemas */
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 900px;
+            border-bottom: 2px solid #b91c1c; /* Linha vermelha bombeiro */
+            padding-bottom: 20px;
+        }
+
+        .cabecalho h1 {
+            color: #facc15; /* Amarelo ouro */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .cabecalho p {
+            font-size: 18px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* Grid dos Cards */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Estrutura do Card 3D */
+        .card {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+
+        /* O giro acontece aqui ao passar o mouse */
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-frente, .card-verso {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* Design da Frente (A Pergunta) */
+        .card-frente {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .card-frente i {
+            font-size: 40px;
+            color: #ef4444; /* Vermelho alerta */
+            margin-bottom: 15px;
+        }
+
+        .card-frente h3 {
+            font-size: 20px;
+            color: #fff;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Design do Verso (A Resposta) */
+        .card-verso {
+            background-color: #b91c1c; /* Fundo vermelho no verso */
+            color: white;
+            transform: rotateY(180deg);
+            text-align: left;
+            align-items: flex-start;
+            justify-content: flex-start;
+            overflow-y: auto; /* Permite rolar se o texto for muito grande */
+        }
+
+        .card-verso h4 {
+            color: #facc15;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+            width: 100%;
+        }
+
+        .card-verso p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .card-verso strong {
+            color: #facc15;
+        }
+
+        /* Estilização da barra de rolagem dos cards no verso */
+        .card-verso::-webkit-scrollbar { width: 5px; }
+        .card-verso::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 5px; }
+
+        /* Estilo do Botão Final */
+        .btn-final {
+            margin-top: 50px;
+            background-color: transparent;
+            color: #facc15; /* Amarelo ouro */
+            border: 2px solid #facc15;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none; /* Remove o sublinhado do link */
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-final:hover {
+            background-color: #facc15;
+            color: #0f172a; /* Fundo escuro */
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cabecalho">
+        <h1>Análise Jurídica: Caso Capimajor Tadeus</h1>
+        <p>Enquadramento Penal - Tentativa de Modificação Não Autorizada de Sistema de Informações do CBM da Eslovênia</p>
+    </div>
+
+    <div class="grid-cards">
+        
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>O Fato: Ação e Local</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Ação e Local</h4>
+                    <p><strong>Quem:</strong> Capimajor Tadeus, Oficial do CBM da Eslovênia, lotado no setor de  Vistorias.</p><br>
+                    <p><strong>O quê:</strong> Tentou alterar indevidamente um laudo de "REPROVADO" para "APROVADO".</p><br>
+                    <p><strong>Onde:</strong> Terminal da Seção de Vistorias Técnicas do Quartel do Corpo de Bombeiros da Eslovênia.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Dinâmica e Motivação</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Dinâmica e Motivação</h4>
+                    <p><strong>Quando:</strong> Manhã de 08 de maio de 2026, expediente administrativo.</p><br>
+                    <p><strong>Como:</strong> Usou credenciais legítimas, mas a alteração injustificada foi bloqueada pelo firewall de auditoria.</p><br>
+                    <p><strong>Por quê:</strong> Favorecer proprietário por amizade pessoal, liberando alvará irregularmente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-gavel"></i>
+                    <h3>Tipificação e Pena</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Tipificação e Pena</h4>
+                    <p><strong>Crime:</strong> Modificação ou alteração não autorizada de sistema de informações.</p><br>
+                    <p><strong>Tipificação:</strong> Artigo 313-B do Código Penal.</p><br>
+                    <p><strong>Pena em abstrato:</strong> Detenção, de 3 (três) meses a 2 (dois) anos, e multa.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Objetividade Jurídica</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Objetividade Jurídica</h4>
+                    <p>O bem jurídico tutelado é a <strong>Administração Pública</strong>.</p><br>
+                    <p>Protege mais especificamente a segurança, a regularidade, a integridade e a confiabilidade de seus sistemas informatizados e bancos de dados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-running"></i>
+                    <h3>Ação ou Omissão</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Conduta do Agente</h4>
+                    <p>A conduta foi por <strong>ação (crime comissivo)</strong>.</p><br>
+                    <p>O Capimajor Tadeus agiu ativamente ao digitar comandos e tentar gravar a alteração no sistema, em vez de se omitir.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-users"></i>
+                    <h3>Sujeitos do Delito</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Sujeito Ativo e Passivo</h4>
+                    <p><strong>Ativo:</strong> Capimajor Tadeus. Crime próprio, exige qualidade especial (funcionário público).</p><br>
+                    <p><strong>Passivo:</strong> O Estado (Administração Pública), titular do sistema. Secundariamente, a coletividade, exposta ao risco de incêndio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-user-times"></i>
+                    <h3>Concurso de Agentes</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Participação de Terceiros</h4>
+                    <p><strong>Não houve.</strong></p><br>
+                    <p>O Capimajor Tadeus agiu sozinho (autoria singular) operando o terminal em sua sala, sem instigação, induzimento ou auxílio material de terceiros na execução do sistema.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-hand-paper"></i>
+                    <h3>Consumação e Tentativa</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Iter Criminis</h4>
+                    <p>Crime <strong>TENTADO</strong> (Art. 14, II, CP). Sendo crime plurissubsistente, a tentativa é admitida.</p><br>
+                    <p><strong>Momento:</strong> Ocorreu ao acionar o "Enter" para salvar o laudo, mas não se consumou pelo bloqueio do sistema de prevenção/auditoria (circunstância alheia à sua vontade).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Tempo e Lugar</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Aplicação da Lei</h4>
+                    <p><strong>Tempo:</strong> Teoria da Atividade (Art. 4º CP). O crime ocorreu no momento da ação (manhã de 08 de maio de 2026).</p><br>
+                    <p><strong>Lugar:</strong> Teoria da Ubiquidade (Art. 6º CP). O crime ocorreu nas dependências do Quartel do Corpo de Bombeiros da Eslovênia.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-frente">
+                    <i class="fas fa-balance-scale-left"></i>
+                    <h3>Concurso de Crimes</h3>
+                </div>
+                <div class="card-verso">
+                    <h4>Concurso de Crimes</h4>
+                    <p><strong>Não houve concurso de crimes</strong>.</p><br>
+                    <p>A intenção era apenas o favorecimento pessoal, exaurindo-se na conduta do Artigo 313-B.</p>
+                </div>
+            </div>
+        </div>
+        </div> <a href="fim.html" class="btn-final">
+        FIM ➔
+        </a>
+
+    </div>
+
+</body>
+</html>
